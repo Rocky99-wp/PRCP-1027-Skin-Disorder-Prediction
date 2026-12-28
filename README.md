@@ -78,3 +78,14 @@ Run the notebook top to bottom. The last modelling cell saves the fitted pipelin
 ## Tech stack
 
 Python, pandas, NumPy, scikit-learn, matplotlib, seaborn, joblib, Jupyter.
+
+
+## Conclusion
+
+This project analysed clinical and histopathological data from 366 patients to classify six erythemato-squamous skin diseases. The data was largely clean, with only 8 missing age values, but the classes were imbalanced: psoriasis had 112 patients and pityriasis rubra pilaris only 20. Several diseases share symptoms, and seborrheic dermatitis and pityriasis rosea were especially hard to separate.
+
+Twelve machine learning models were compared, and the strongest families were tuned. Extra Trees performed best, with a cross-validation macro-F1 of 0.982 and a test accuracy of 98.6% (73 of 74 patients correct). It is recommended as the production model. Its lead over the other models on the test set was not statistically significant, so Logistic Regression remains a simple and reliable alternative.
+
+Biopsy findings are important for accurate diagnosis. Using Extra Trees, the cross-validation macro-F1 was 0.882 with clinical features alone, 0.956 with biopsy features alone and 0.982 with both. Doctors can begin with a clinical assessment and request an early biopsy whenever the clinical-only model's confidence is below 70%.
+
+These results come from a small historical dataset and have not been validated on new patients. The model should be used to support a dermatologist's judgement, not replace it. Future work should test it on data from other hospitals, improve the reliability of its probability scores and provide a way to flag uncertain cases for specialist review.
